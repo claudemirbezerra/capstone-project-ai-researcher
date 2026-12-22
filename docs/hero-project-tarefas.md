@@ -75,7 +75,7 @@ Zero IA. O objetivo é a esteira funcionando ponta a ponta.
 | C.1 | `apps/api` Fastify com `GET /health` | Responde local |
 | C.2 | `apps/web` Angular 22 criado com a skill oficial `angular-new-app`, consumindo `/health` | Mostra o status na tela |
 | C.3 | Dockerfile multi-stage + `docker-compose.yml` (postgres/pgvector local, api, web) | `docker compose up` sobe tudo local; Postgres do compose é efêmero e nunca é o Cloud SQL |
-| C.4 | GitHub Actions: test → build → push → deploy Cloud Run | Push em `main` chega à URL pública |
+| C.4 | GitHub Actions: test → build → push → deploy Cloud Run | Push em `master` chega à URL pública |
 | C.5 | Deploy do Angular no Firebase Hosting pelo mesmo workflow | Front e API no ar |
 | C.6 | Conexão Cloud Run ↔ Cloud SQL validada | `/health` inclui checagem de banco |
 | C.7 | `capstone:check` v0 — itens 1, 2, 3 | CLI roda e emite bloco Markdown |

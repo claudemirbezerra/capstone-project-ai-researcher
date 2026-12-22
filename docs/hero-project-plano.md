@@ -8,7 +8,7 @@
 **AI Researcher** — chatbot consultor de investimentos. Consulta base vetorial de demonstrações financeiras, identifica contexto insuficiente, busca na web, persiste o enriquecimento e responde com citação e data-base.
 
 - Construído fim a fim em vídeo, do zero ao deploy.
-- Deploy em produção na Unidade 1. Todo commit em `main` vai para URL pública.
+- Deploy em produção na Unidade 1. Todo commit em `master` vai para URL pública.
 - Os outros três projetos: apenas diagrama de arquitetura + mock de tela. Sem código.
 - Fine-Tuning não é coberto pelo Capstone.
 

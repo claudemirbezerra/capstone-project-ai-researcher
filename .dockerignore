@@ -1,0 +1,33 @@
+# Contexto de build = raiz do monorepo. Sem isso o Docker envia `node_modules` do host
+# (binários de Windows, inúteis na imagem Linux) e o histórico do git — gigabytes que
+# o `turbo prune` nem chega a ver. O que a imagem precisa é instalado dentro do build.
+
+# Dependências e artefatos gerados localmente
+**/node_modules
+**/dist
+**/.turbo
+**/.angular
+**/coverage
+**/*.tsbuildinfo
+
+# Git e CI
+.git
+.github
+
+# Segredos e ambiente local (em produção, variáveis vêm do Secret Manager)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Cache da coleta CVM (ZIPs/CSVs brutos nunca entram na imagem)
+packages/corpus/.cache
+
+# Ferramental de agente e editor
+.agents
+.claude
+.vscode
+**/.vscode
+
+# Logs
+**/*.log
+npm-debug.log*
