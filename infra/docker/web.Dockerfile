@@ -5,8 +5,11 @@ RUN corepack enable
 
 FROM base AS pruner
 WORKDIR /app
+# `turbo` global, na mesma versão do package.json: o .dockerignore exclui node_modules do host,
+# então o prune não pode depender do turbo já instalado na máquina de quem builda.
+RUN npm install -g turbo@2.10.9
 COPY . .
-RUN npx turbo prune @hero/web --docker
+RUN turbo prune @hero/web --docker
 
 FROM base AS installer
 WORKDIR /app
